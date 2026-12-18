@@ -206,9 +206,9 @@ pygments==2.21.0 \
     --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9 \
     --hash=sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c
     # via pytest
-pyopenvba==6.6.2 \
-    --hash=sha256:61e9b16414b404bff6232ef1757bd72957fdd1ca41c08a7ce174ec49058cbd44 \
-    --hash=sha256:8c398c832ed4578cc20bf6f5b7caffd9247706bde550558ce845e3200d102b9a
+pyopenvba==6.6.3 \
+    --hash=sha256:191a63384ccdc09ba9969dec479f5f669069d9bc1c0d03b9f7a1d3bc12b570d2 \
+    --hash=sha256:4747c87ef7112413bf77a5ad17d8b5f4dbee10114c6e9e982fbf9e77e0835603
     # via
     #   -r .github/requirements/ci.in
     #   -r .github/requirements/malware.in
