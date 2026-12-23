@@ -457,7 +457,7 @@ Public Sub HandleStateChange()
     Dim ui As ReDimUI
 
     Set ui = WhatsNewApp()
-    LogEvent "State: size " & CStr(ui.StateOrDefault("size", "")) & ", paused " & _
+    LogEvent "State: size " & CStr(ui.StateOrDefault("size", vbNullString)) & ", paused " & _
         CStr(ui.StateOrDefault("paused", False)) & ", count " & _
         CStr(ui.StateOrDefault("count", 0))
 End Sub
@@ -696,7 +696,7 @@ Private Sub LogEvent(ByVal eventWords As String)
 
     Set ui = WhatsNewApp()
     keptLines = eventWords
-    logLines = Split(CStr(ui.StateOrDefault("log", "")), vbLf)
+    logLines = Split(CStr(ui.StateOrDefault("log", vbNullString)), vbLf)
     For lineNo = 0 To UBound(logLines)
         If lineNo >= LOG_LINES - 1 Then Exit For
         keptLines = keptLines & vbLf & logLines(lineNo)

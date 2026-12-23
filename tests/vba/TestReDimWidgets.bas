@@ -1569,7 +1569,7 @@ Public Function TestImage() As String
     transcript = transcript & "|newMissingPlaceholder=" & _
         CStr(host.Shapes("rdm_wid24_lost").Fill.Type <> msoFillPicture)
     app.SetState "logo", imgA
-    app.SetState "logo", ""
+    app.SetState "logo", vbNullString
     transcript = transcript & "|clearedPlaceholder=" & _
         CStr(host.Shapes("rdm_wid24_lost").Fill.Type <> msoFillPicture)
     app.SetTheme ReDimUI.ThemeDark
@@ -1611,7 +1611,7 @@ Public Function TestReviewFixes() As String
     app.Stack("hid").AtRect(260, 140, 160, 0).Gap 6
     app.Label("inHid").Sized(80, 18).Text("Hidden with it").InStack "hid"
     app.CheckList("ck").AtRect(24, 260, 160, 80).Items("A", "B", "C").CheckedFrom Array("B")
-    app.CommandPalette ""
+    app.CommandPalette vbNullString
     app.Render
 
     app.Table("t").AtRect 24, 24, 300, 62
@@ -2771,7 +2771,7 @@ Public Function TestShortcuts() As String
     app.TextInput("typed").Focus
     transcript = transcript & "|captureHolds=" & CStr(RdxCaptureHolds("^z")) & "/" & _
         CStr(RdxCaptureHolds("^k"))
-    app.Button("undo").Shortcut ""
+    app.Button("undo").Shortcut vbNullString
     app.Button("undo").Shortcut "^z"
     RdxKeyChar "{UNDO}"
     transcript = transcript & "/" & app.TextInput("typed").InputValue
@@ -2798,7 +2798,7 @@ Public Function TestShortcuts() As String
         ShortcutAccepts(app, "^%e") & ShortcutAccepts(app, "^ ") & _
         ShortcutAccepts(app, "^%{DEL}") & ShortcutAccepts(app, "{F15}") & _
         ShortcutAccepts(app, "^{(}")
-    app.Button("probe").Shortcut ""
+    app.Button("probe").Shortcut vbNullString
 
     ' Removing a control gives its key back, and the bound keys are kept
     ' in a workbook name as well.
@@ -4493,7 +4493,7 @@ Public Function TestAdornments() As String
     transcript = transcript & "|errorTextShown=" & _
         CStr(host.Shapes("rdm_wid52_user__me").TextFrame2.TextRange.Text = "Taken" _
             And host.Shapes("rdm_wid52_user").Line.ForeColor.RGB = app.Theme.DangerColor)
-    app.TextInput("user").ErrorText ""
+    app.TextInput("user").ErrorText vbNullString
     transcript = transcript & "|errorTextCleared=" & _
         CStr(Not ShapeExists(host, "rdm_wid52_user__me"))
 
@@ -5035,7 +5035,7 @@ Public Function TestIcons() As String
     Err.Clear
     On Error GoTo 0
     transcript = transcript & "|unknownRefused=" & CStr(refused)
-    app.Button("save").Icon ""
+    app.Button("save").Icon vbNullString
     With host.Shapes("rdm_wid56_save").TextFrame2.TextRange
         transcript = transcript & "|iconOff=" & CStr(.Text = "Save" _
             And .Characters(1, 1).Font.Name = app.Theme.FontName)
@@ -5125,7 +5125,7 @@ Public Function TestBadges() As String
     app.Button("inbox").Visible False
     transcript = transcript & "|hidesWith=" & CStr(Not ShapeExists(host, "rdm_wid58_inbox__bd"))
     app.Button("inbox").Visible True
-    app.Button("inbox").BadgeText ""
+    app.Button("inbox").BadgeText vbNullString
     transcript = transcript & "|removed=" & CStr(Not ShapeExists(host, "rdm_wid58_inbox__bd"))
     ReDimUI.AutoPump True
     TestBadges = transcript
@@ -5651,7 +5651,7 @@ Public Function TestHiddenCellField() As String
     cell.Value = "Bob"
     app.HandleSheetChange cell
     transcript = transcript & "|editIgnored=" & gChangeCount & "/" & _
-        CStr(app.StateOrDefault("who", ""))
+        CStr(app.StateOrDefault("who", vbNullString))
     app.Tabs("tabs").Value 2
     transcript = transcript & "|shown=" & CStr(cell.NumberFormat <> ";;;") & "/" & _
         CStr(cell.Interior.Color <> host.Range("F12").Interior.Color) & "/" & _
@@ -5861,7 +5861,7 @@ Public Function TestTableData() As String
     transcript = transcript & "|copied=" & host.Range("J1").Value & "," & _
         host.Range("J2").Value & "," & host.Range("K2").Value & "," & _
         CStr(VarType(host.Range("L2").Value) = vbDate) & "," & CStr(IsEmpty(host.Range("J3").Value))
-    app.Table("orders").FilterRows ""
+    app.Table("orders").FilterRows vbNullString
     RdxKeyChar "{DOWN}"
     RdxKeyChar "{COPY}"
     PasteWhenReady host, host.Range("J5")
@@ -5887,7 +5887,7 @@ Public Function TestTableData() As String
     transcript = transcript & "|emptyText=" & Trim$(Replace( _
         host.Shapes("rdm_wid63_empty__tr1").TextFrame2.TextRange.Text, vbTab, " "))
 
-    app.Table("orders").FilterRows ""
+    app.Table("orders").FilterRows vbNullString
     app.Table("orders").SortBy 0
     ReDimUI.DispatchShape "rdm_wid63_orders__tr3"
     ReDimUI.DispatchShape "rdm_wid63_orders__tr3"
@@ -6474,7 +6474,7 @@ Public Function TestSelectionReaders() As String
     app.Tabs("pages").AtRect(200, 24, 240, 26).Items "One", "Two"
     app.ComboBox("find").AtRect(200, 70, 150, 22).Items "Alpha", "Beta"
     app.Render
-    transcript = "noneSelected=" & CStr(app.SelectBox("size").SelectedText = "" And _
+    transcript = "noneSelected=" & CStr(app.SelectBox("size").SelectedText = vbNullString And _
         app.SelectBox("size").CurrentText = "Pick a size" And _
         IsEmpty(app.SelectBox("size").SelectedValue))
     app.SelectBox("size").Value 2
@@ -6623,7 +6623,7 @@ Public Function TestFilterableSelect() As String
     RdxKeyChar "z"
     RdxKeyChar "z"
     transcript = transcript & "|noMatches=" & CStr(ShapeExists(host, "rdm_wid85_fruit__optn")) & _
-        "/" & Replace(host.Shapes("rdm_wid85_fruit__optn").TextFrame2.TextRange.Text, vbTab, "")
+        "/" & Replace(host.Shapes("rdm_wid85_fruit__optn").TextFrame2.TextRange.Text, vbTab, vbNullString)
     RdxKeyChar "{BS}"
     RdxKeyChar "{BS}"
     transcript = transcript & "|backspaceRestores=" & CStr(ShapeExists(host, "rdm_wid85_fruit__opt8"))
@@ -6770,7 +6770,7 @@ Public Function TestToggleCaption() As String
     ReDimUI.DispatchShape "rdm_wid83_dark__lbl"
     transcript = transcript & "|captionFlips=" & CStr(app.State("darkMode"))
     transcript = transcript & "|altLeads=" & host.Shapes("rdm_wid83_dark").AlternativeText
-    app.Toggle("dark").Text ""
+    app.Toggle("dark").Text vbNullString
     transcript = transcript & "|textGone=" & CStr(Not ShapeExists(host, "rdm_wid83_dark__lbl"))
     ReDimUI.ReduceMotion
     ReDimUI.AutoPump True
@@ -6821,7 +6821,7 @@ Public Function TestRequiredPicks() As String
     app.SelectBox("kind").Required(False).ErrorText "That kind is sold out"
     transcript = transcript & "|errorTextShows=" & _
         host.Shapes("rdm_wid82_kind__me").TextFrame2.TextRange.Text
-    app.SelectBox("kind").ErrorText ""
+    app.SelectBox("kind").ErrorText vbNullString
     transcript = transcript & "|errorTextClears=" & CStr(Not ShapeExists(host, "rdm_wid82_kind__me"))
     RdxReleaseKeys
     ReDimUI.AutoPump True
@@ -7124,7 +7124,7 @@ Public Function TestKeyRouting() As String
         .OnClick "TestReDimWidgets.RecordChange"
     app.DefaultButton "save"
     app.AddCommand "Export report", "TestReDimWidgets.RecordAppCommand"
-    app.CommandPalette ""
+    app.CommandPalette vbNullString
     app.ComboBox("fruit").AtRect(24, 190, 150, 22).Items("Apple", "Banana").Required _
         .OnInput("TestReDimWidgets.RecordInput").DebounceMs 5000
     app.Render
@@ -7168,7 +7168,7 @@ Public Function TestKeyRouting() As String
     transcript = transcript & "|pressCloses=" & CStr( _
         host.Shapes("rdm_wid89_mdl_pal_field").Visible = msoFalse)
 
-    app.Confirm "Note", "Just so you know.", cancelText:=""
+    app.Confirm "Note", "Just so you know.", cancelText:=vbNullString
     RdxKeyChar "{TAB}"
     transcript = transcript & "|dialogKeepsFocus=" & CStr( _
         ReDimUI.IsComponentFocused("wid89", "mdl_ok"))
@@ -7651,7 +7651,7 @@ Public Function TestLayoutFollows() As String
     transcript = transcript & "|atRangeKeepsHeight=" & CStr( _
         host.Shapes("rdm_wid94_rng").Height > 36)
     g2TopBefore = host.Shapes("rdm_wid94_g2").Top
-    app.Label("g1").InStack ""
+    app.Label("g1").InStack vbNullString
     transcript = transcript & "|gapCloses=" & CStr( _
         host.Shapes("rdm_wid94_g2").Top < g2TopBefore - 1)
     transcript = transcript & "|switchKeepsWidth=" & CStr( _
@@ -8239,7 +8239,7 @@ Public Function TestTableEdges() As String
 
     rowWords = host.Shapes("rdm_wid102_lines__tr1").TextFrame2.TextRange.Text
     transcript = "cellOneLine=" & CStr(InStr(rowWords, vbLf) = 0 And InStr(rowWords, vbCr) = 0 _
-        And Len(rowWords) - Len(Replace(rowWords, vbTab, "")) = 3)
+        And Len(rowWords) - Len(Replace(rowWords, vbTab, vbNullString)) = 3)
     rowWords = host.Shapes("rdm_wid102_lines__th2").TextFrame2.TextRange.Text
     transcript = transcript & "|headOneLine=" & CStr(InStr(rowWords, vbLf) = 0 _
         And InStr(rowWords, vbCr) = 0 And InStr(rowWords, Chr$(11)) = 0)
@@ -8255,7 +8255,7 @@ Public Function TestTableEdges() As String
         CStr(InStr(host.Shapes("rdm_wid102_early__tr1").TextFrame2.TextRange.Text, "1.50") > 0)
 
     transcript = transcript & "|emptyCut=" & CStr(Right$(Trim$(Replace( _
-        host.Shapes("rdm_wid102_narrow__tr1").TextFrame2.TextRange.Text, vbTab, "")), 1) = _
+        host.Shapes("rdm_wid102_narrow__tr1").TextFrame2.TextRange.Text, vbTab, vbNullString)), 1) = _
         ChrW(8230) And TextHeld(host, "rdm_wid102_narrow__tr1"))
     app.Table("paged").FilterRows "row with a filter longer than the table"
     transcript = transcript & "|footCut=" & CStr(Right$( _
@@ -8745,9 +8745,9 @@ Public Function TestBoundFilters() As String
     transcript = transcript & "|regions=" & app.Table("orders").ShownRowCount
     app.Table("orders").FilterRows "an"
     transcript = transcript & "|together=" & app.Table("orders").ShownRowCount
-    app.Table("orders").FilterRows ""
+    app.Table("orders").FilterRows vbNullString
     app.SetState "status", "All"
-    app.SetState "regions", ""
+    app.SetState "regions", vbNullString
     transcript = transcript & "|lifted=" & app.Table("orders").ShownRowCount
     RdxReleaseKeys
     RdxStopPump

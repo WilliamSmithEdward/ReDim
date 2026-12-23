@@ -4082,7 +4082,7 @@ Public Sub OpenCommandPalette()
     End If
     BeginUpdate
     mDrawingChrome = True
-    Card(PALETTE_CARD_ID).AtRect(cardLeft, cardTop, cardWidth, 48).Text("").Visible True
+    Card(PALETTE_CARD_ID).AtRect(cardLeft, cardTop, cardWidth, 48).Text(vbNullString).Visible True
     Set paletteField = ComboBox(PALETTE_FIELD_ID)
     mDrawingChrome = False
     paletteField.AtRect(cardLeft + 12, cardTop + 12, cardWidth - 24, 24) _
