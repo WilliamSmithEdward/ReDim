@@ -182,9 +182,9 @@ pycparser==3.0 ; implementation_name != 'PyPy' and platform_python_implementatio
     --hash=sha256:600f49d217304a5902ac3c37e1281c9fe94e4d0489de643a9504c5cdfdfc6b29 \
     --hash=sha256:b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992
     # via cffi
-pyopenvba==6.6.0 \
-    --hash=sha256:3c1f370d21f0c57d1f11a69d78896209a14b32da389e7c12b88016ff809b6a47 \
-    --hash=sha256:8c8617f9ffa01002d658efbf10ce6e98d86a521af113101a4ae6653d61b099a5
+pyopenvba==6.6.3 \
+    --hash=sha256:191a63384ccdc09ba9969dec479f5f669069d9bc1c0d03b9f7a1d3bc12b570d2 \
+    --hash=sha256:4747c87ef7112413bf77a5ad17d8b5f4dbee10114c6e9e982fbf9e77e0835603
     # via -r security.in
 pyparsing==3.3.3 \
     --hash=sha256:928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36 \
