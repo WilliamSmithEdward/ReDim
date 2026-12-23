@@ -569,7 +569,7 @@ Public Function BenchFilters() As String
     ui.SetState "zone", "North"
     Record "filterColumn1000", NowMs() - started
     started = NowMs()
-    ui.SetState "q", ""
+    ui.SetState "q", vbNullString
     ui.SetState "zone", "All"
     Record "filterLift1000", NowMs() - started
 

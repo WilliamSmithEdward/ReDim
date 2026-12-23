@@ -110,7 +110,7 @@ Private Sub BuildBrowse()
     ui.Label("status").AtRect(432, 112, 170, 16).BindText "fetchStatus"
 
     ui.Image("sprite").AtRect(24, 148, 150, 150).BindSource "spriteFile"
-    ui.Card("infocard").AtRect(190, 148, 412, 150).Text("")
+    ui.Card("infocard").AtRect(190, 148, 412, 150).Text(vbNullString)
     ui.Label("pokename").AtRect(206, 160, 280, 24).FontSize(15).Bold _
         .BindText "pokeName"
     ui.Label("typea").AtRect(206, 192, 88, 20).BindText("typeA") _
@@ -144,9 +144,9 @@ Private Sub BuildBrowse()
     ui.SetStateDefault "pokeName", "Loading the Kanto dex..."
     ui.SetStateDefault "typeAOn", False
     ui.SetStateDefault "typeBOn", False
-    ui.SetStateDefault "sizeLine", ""
-    ui.SetStateDefault "dexLine", ""
-    ui.SetStateDefault "spriteFile", ""
+    ui.SetStateDefault "sizeLine", vbNullString
+    ui.SetStateDefault "dexLine", vbNullString
+    ui.SetStateDefault "spriteFile", vbNullString
     ui.SetStateDefault "hunting", False
     ui.SetStateDefault "huntPct", 0
     ui.SetStateDefault "tweening", False
@@ -195,8 +195,8 @@ Private Sub BuildTeam()
     ui.Label("visits").AtRect(24, 360, 300, 16).BindText _
         "teamVisits", "Window shown {0} times this session."
 
-    ui.SetStateDefault "party", ""
-    ui.SetStateDefault "strategy", ""
+    ui.SetStateDefault "party", vbNullString
+    ui.SetStateDefault "strategy", vbNullString
     ui.SetStateDefault "teamVisits", 0
     ui.Render
     ui.ProtectSurface
@@ -245,7 +245,7 @@ Private Sub BuildTrainer()
     ui.SetStateDefault "favType", "Water"
     ui.SetStateDefault "ambition", 5
     ui.SetStateDefault "darkMode", False
-    ui.SetStateDefault "cardText", ""
+    ui.SetStateDefault "cardText", vbNullString
     ui.OnStateChanged Array("trainerName", "starter", "favType", "ambition"), _
         "PokeDex.RefreshTrainerCard"
     ui.Render
@@ -308,7 +308,7 @@ Public Sub HandleSpeciesPick()
     Dim ui As ReDimUI
 
     Set ui = ReDimUI.App("dexbrowse")
-    FetchByPath LCase$(CStr(ui.StateOrDefault("speciesPick", "")))
+    FetchByPath LCase$(CStr(ui.StateOrDefault("speciesPick", vbNullString)))
 End Sub
 
 Public Sub GoPrev()
@@ -613,7 +613,7 @@ Public Sub CatchCurrent()
     Dim caughtName As String
 
     Set browseApp = ReDimUI.App("dexbrowse")
-    caughtName = CStr(browseApp.StateOrDefault("pokeName", ""))
+    caughtName = CStr(browseApp.StateOrDefault("pokeName", vbNullString))
     If InStr(caughtName, "  ") = 0 Then Exit Sub
     caughtName = Mid$(caughtName, InStr(caughtName, "  ") + 2)
     Set teamApp = ReDimUI.App("dexteam")
@@ -743,9 +743,9 @@ Public Sub DoReset()
     Set teamApp = ReDimUI.App("dexteam")
     teamApp.TransferList("team").ClearItems
     teamApp.TransferList("team").ChosenFrom Array()
-    teamApp.SetState "party", ""
-    teamApp.SetState "strategy", ""
-    teamApp.TextInput("strategy").InputValue = ""
+    teamApp.SetState "party", vbNullString
+    teamApp.SetState "strategy", vbNullString
+    teamApp.TextInput("strategy").InputValue = vbNullString
     ReDimUI.App("dextrainer").Toast "A fresh journey begins.", 3500
 End Sub
 

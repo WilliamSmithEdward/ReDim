@@ -207,17 +207,17 @@ Public Sub RefreshInspector()
 
     Set ui = GalleryApp()
     ' A pick not made yet has no value, so each reads with a fallback.
-    inspectorText = "notifications = " & CStr(ui.StateOrDefault("notifications", "")) & _
-        "   region = " & CStr(ui.StateOrDefault("region", "")) & _
-        "   check = " & CStr(ui.StateOrDefault("drawnCheck", "")) & vbLf & _
-        "volume = " & CStr(ui.StateOrDefault("volume", "")) & _
-        "   priority = " & CStr(ui.StateOrDefault("priority", "")) & _
-        "   userName = " & CStr(ui.StateOrDefault("userName", "")) & vbLf & _
-        "email = " & CStr(ui.StateOrDefault("email", "")) & _
-        "   due = " & CStr(ui.StateOrDefault("dueDate", "")) & _
-        "   size = " & CStr(ui.StateOrDefault("size", "")) & _
-        "   stock row = " & CStr(ui.StateOrDefault("stock", "")) & vbLf & _
-        "last action = " & CStr(ui.StateOrDefault("lastAction", ""))
+    inspectorText = "notifications = " & CStr(ui.StateOrDefault("notifications", vbNullString)) & _
+        "   region = " & CStr(ui.StateOrDefault("region", vbNullString)) & _
+        "   check = " & CStr(ui.StateOrDefault("drawnCheck", vbNullString)) & vbLf & _
+        "volume = " & CStr(ui.StateOrDefault("volume", vbNullString)) & _
+        "   priority = " & CStr(ui.StateOrDefault("priority", vbNullString)) & _
+        "   userName = " & CStr(ui.StateOrDefault("userName", vbNullString)) & vbLf & _
+        "email = " & CStr(ui.StateOrDefault("email", vbNullString)) & _
+        "   due = " & CStr(ui.StateOrDefault("dueDate", vbNullString)) & _
+        "   size = " & CStr(ui.StateOrDefault("size", vbNullString)) & _
+        "   stock row = " & CStr(ui.StateOrDefault("stock", vbNullString)) & vbLf & _
+        "last action = " & CStr(ui.StateOrDefault("lastAction", vbNullString))
     ui.SetState "inspector", inspectorText
 End Sub
 
